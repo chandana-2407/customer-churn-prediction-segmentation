@@ -1,82 +1,67 @@
-# Telecom Customer Churn Prediction & Customer Segmentation
+# Customer Churn Prediction & Customer Segmentation
 
 ## Project Overview
 
-This project focuses on predicting customer churn and identifying customer segments using Machine Learning techniques.
+This project focuses on predicting customer churn and identifying customer segments using Machine Learning techniques. It analyzes customer information, compares multiple classification algorithms, performs hyperparameter tuning, and applies K-Means clustering to identify customer groups with different churn patterns.
 
-The workflow includes data preprocessing, exploratory data preparation, model comparison, hyperparameter tuning, model evaluation, and customer segmentation using K-Means clustering.
-
-The objective is to identify customers who are likely to leave a telecom service and provide insights that can support customer retention strategies.
+The project also includes model evaluation visualizations and feature importance analysis to understand factors associated with customer churn.
 
 ## Objectives
 
-- Analyze telecom customer data to understand churn patterns.
-- Perform data cleaning and preprocessing.
-- Build and compare multiple classification models.
+- Analyze customer data and understand churn distribution.
+- Build and compare multiple Machine Learning classification models.
 - Improve model performance using hyperparameter tuning.
-- Evaluate models using classification metrics.
-- Identify customer segments using K-Means clustering.
+- Identify important features associated with customer churn.
+- Segment customers using K-Means clustering.
+- Generate visualizations to evaluate model performance.
 
 ## Dataset
 
-**Dataset:** IBM Telco Customer Churn Dataset
+- **Dataset:** Telco Customer Churn
+- **Total Records:** 7,043
+- **Total Features:** 21
+- **Target Variable:** Churn
+- **Non-Churn Customers:** 5,174
+- **Churn Customers:** 1,869
 
-**File name:** `WA_Fn-UseC_-Telco-Customer-Churn.csv`
-
-The dataset contains telecom customer information, including demographic details, subscribed services, contract information, payment methods, and churn status.
-
-**Dataset location:**
-`data/WA_Fn-UseC_-Telco-Customer-Churn.csv`
-
-The dataset is included in the repository. Please verify and comply with the original dataset's license and redistribution terms.
+The dataset contains customer demographics, account information, subscribed services, billing details, and churn status.
 
 ## Technologies Used
 
-- Python
-- Pandas
-- NumPy
-- Scikit-learn
-- Matplotlib
-- Joblib
-- Jupyter Notebook / Google Colab
-- VS Code
-- Git and GitHub
+- **Programming Language:** Python
+- **Data Analysis:** Pandas, NumPy
+- **Data Visualization:** Matplotlib
+- **Machine Learning:** Scikit-learn
+- **Model Persistence:** Joblib
+- **Development Environment:** Jupyter Notebook / VS Code
+- **Version Control:** Git and GitHub
 
-## Machine Learning Algorithms
-
-The following algorithms are implemented:
-
-1. Logistic Regression
-2. Random Forest Classifier
-3. Gradient Boosting Classifier
-4. Tuned Logistic Regression
-5. K-Means Clustering
-
-## Project Workflow
+## Machine Learning Workflow
 
 ### 1. Data Preprocessing
-
-- Loaded the telecom customer dataset using Pandas.
-- Removed the customer ID column.
-- Converted `TotalCharges` into numeric format.
+- Removed unnecessary customer ID column.
+- Converted TotalCharges into numeric format.
 - Handled missing values using SimpleImputer.
 - Applied StandardScaler to numerical features.
-- Applied OneHotEncoder to categorical features.
-- Converted the Churn target into binary values.
+- Applied One-Hot Encoding to categorical features.
+- Split data into 80% training and 20% testing sets using stratification.
 
-### 2. Model Training
+### 2. Model Building and Comparison
 
-- Split the dataset into training and testing sets using an 80:20 ratio.
-- Used stratified sampling to maintain the target class distribution.
-- Trained Logistic Regression, Random Forest, and Gradient Boosting models.
-- Compared model performance using evaluation metrics.
+The following classification algorithms were implemented:
+
+- Logistic Regression
+- Random Forest Classifier
+- Gradient Boosting Classifier
 
 ### 3. Hyperparameter Tuning
 
-- Applied GridSearchCV to Logistic Regression.
-- Used 5-fold Stratified Cross-Validation.
-- Tuned the regularization parameter `C`.
-- Selected the best model based on F1-score.
+Used GridSearchCV with Stratified 5-Fold Cross-Validation to optimize Logistic Regression.
+
+- Parameter tuned: C
+- Parameter values: 0.01, 0.1, 1, 10
+- Evaluation metric: F1-score
+- Best parameter: C = 0.1
 
 ### 4. Model Evaluation
 
@@ -89,57 +74,70 @@ Evaluated model performance using:
 - ROC-AUC
 - Classification Report
 - Confusion Matrix
+- ROC Curve
 
-### 5. Customer Segmentation
+### 5. Feature Importance Analysis
 
-- Applied K-Means clustering with 4 clusters.
-- Used numerical customer attributes for clustering.
-- Analyzed customer counts and churn rates across segments.
-- Generated a segment summary for identifying higher-churn customer groups.
+Analyzed Logistic Regression coefficients to identify features associated with higher or lower predicted churn.
 
-## Model Results
+Generated:
+- Feature importance CSV
+- Top 15 feature importance visualization
 
-Model evaluation metrics are generated by executing the training script.
+### 6. Customer Segmentation
 
-The following models are compared:
+Applied K-Means clustering with 4 clusters using numerical customer attributes.
 
-- Logistic Regression
-- Random Forest
-- Gradient Boosting
-- Tuned Logistic Regression
+Calculated customer counts and churn rates for each segment to identify groups with comparatively higher churn.
 
-Detailed evaluation results are saved in:
+## Model Performance
 
-`artifacts/model_metrics.json`
+| Model | Accuracy | F1-Score | ROC-AUC |
+|---|---:|---:|---:|
+| Logistic Regression | 73.81% | 0.614 | 0.841 |
+| Random Forest | 78.14% | 0.530 | 0.822 |
+| Gradient Boosting | 80.62% | 0.589 | 0.843 |
+| Tuned Logistic Regression | 74.24% | 0.618 | 0.841 |
 
-The confusion matrix is saved as:
+**Key Results:**
+- Highest Accuracy: Gradient Boosting – 80.62%
+- Highest F1-Score: Tuned Logistic Regression – 0.618
+- Highest ROC-AUC: Gradient Boosting – 0.843
+- Tuned Logistic Regression Churn Recall: 78.61%
 
-`artifacts/confusion_matrix.png`
+## Customer Segmentation Results
 
-Customer segmentation results are saved as:
+| Segment | Customers | Churn Rate |
+|---|---:|---:|
+| 0 | 1,972 | 10.70% |
+| 1 | 1,754 | 13.28% |
+| 2 | 2,175 | 43.63% |
+| 3 | 1,142 | 41.68% |
 
-`artifacts/segment_summary.csv`
+**Business Insight:**
+
+Segments 2 and 3 have comparatively higher churn rates. These customer groups could be prioritized for targeted customer retention strategies.
 
 ## Project Structure
 
 ```text
 customer-churn-prediction-segmentation/
 │
-├── artifacts/
-│   ├── confusion_matrix.png
-│   ├── model_metrics.json
-│   ├── segment_summary.csv
-│   └── tuned_logistic_regression.joblib
-│
 ├── data/
 │   └── WA_Fn-UseC_-Telco-Customer-Churn.csv
 │
-├── src/
-│   └── train.py
+├── artifacts/
+│   ├── confusion_matrix.png
+│   ├── feature_importance.csv
+│   ├── feature_importance.png
+│   ├── model_metrics.json
+│   ├── roc_curve.png
+│   ├── segment_summary.csv
+│   └── tuned_logistic_regression.joblib
 │
-├── .gitignore
-├── README.md
-└── requirements.txt
+├── train.py
+├── requirements.txt
+└── README.md
 ```
 
 ## Installation and Setup
@@ -156,68 +154,55 @@ git clone https://github.com/chandana-2407/customer-churn-prediction-segmentatio
 cd customer-churn-prediction-segmentation
 ```
 
-### 3. Create a Virtual Environment
-
-```bash
-python -m venv .venv
-```
-
-### 4. Activate the Virtual Environment
-
-**Windows:**
-
-```bash
-.venv\Scripts\activate
-```
-
-**macOS / Linux:**
-
-```bash
-source .venv/bin/activate
-```
-
-### 5. Install Dependencies
+### 3. Install Dependencies
 
 ```bash
 pip install -r requirements.txt
 ```
 
-### 6. Run the Project
+### 4. Add the Dataset
 
-```bash
-python src/train.py
+Place the Telco Customer Churn CSV file inside the `data/` directory.
+
+Expected file path:
+
+```text
+data/WA_Fn-UseC_-Telco-Customer-Churn.csv
 ```
 
-After successful execution, the model evaluation results and generated artifacts will be saved in the `artifacts/` directory.
+### 5. Run the Project
 
-## Generated Artifacts
+```bash
+python train.py
+```
+
+The script trains and evaluates the models, performs customer segmentation, and saves the generated outputs in the `artifacts/` directory.
+
+## Generated Outputs
 
 | File | Description |
 |---|---|
-| `model_metrics.json` | Model evaluation metrics |
-| `tuned_logistic_regression.joblib` | Trained tuned Logistic Regression model |
-| `confusion_matrix.png` | Confusion matrix visualization |
-| `segment_summary.csv` | Customer segment analysis |
+| confusion_matrix.png | Confusion matrix visualization |
+| roc_curve.png | ROC curve for tuned Logistic Regression |
+| feature_importance.png | Top 15 feature importance visualization |
+| feature_importance.csv | Logistic Regression coefficient details |
+| model_metrics.json | Model evaluation metrics |
+| segment_summary.csv | Customer segment statistics |
+| tuned_logistic_regression.joblib | Saved tuned Logistic Regression pipeline |
 
 ## Key Learnings
 
-- Data cleaning and preprocessing using Pandas.
-- Building end-to-end Machine Learning pipelines.
-- Comparing classification algorithms.
+- Data preprocessing and feature transformation.
+- Classification model development and comparison.
 - Hyperparameter tuning using GridSearchCV.
-- Evaluating classification models.
-- Applying K-Means clustering for customer segmentation.
-- Organizing and maintaining a Machine Learning project using GitHub.
-
-## Future Improvements
-
-- Develop an interactive customer churn prediction dashboard.
-- Experiment with additional classification algorithms.
-- Improve customer segmentation using additional features.
-- Explore deployment through a web application.
+- Model evaluation using classification metrics.
+- Feature interpretation using Logistic Regression coefficients.
+- Customer segmentation using K-Means clustering.
+- Generating visualizations for analytical insights.
 
 ## Author
 
 **Hari Chandana Rayani**
 
-GitHub: https://github.com/chandana-2407
+GitHub: [chandana-2407](https://github.com/chandana-2407)
+
